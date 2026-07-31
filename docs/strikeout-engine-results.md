@@ -56,6 +56,27 @@ one book before the others — which a single pre-game snapshot cannot capture,
 and which multi-snapshot historical data would cost ~3× the credit budget to
 reconstruct.
 
+## v4 — Statcast skill anchor + fitted NB (2026-07-31)
+
+Shrinkage target switched from league mean to each pitcher's OWN prior-season
+Statcast K% (Baseball Savant leaderboard, 657/663 pitchers per season
+ingested); trailing window widened to 15 starts; NB dispersion fitted on
+2024 outcomes by log-likelihood; grid re-tuned on 2024 only; one blind 2025
+shot.
+
+| Split | Bets | Units | ROI |
+|---|---|---|---|
+| 2024 train | 132 | −6.33 | −4.8% |
+| **2025 holdout** | **152** | **+0.14** | **+0.09%** |
+
+**BREAK-EVEN — NOT AN EDGE.** The Statcast fix worked as diagnosed: holdout
+went from −3.7% (v2) to ~0.0% (v4), confirming elite-arm underrating was the
+main modeling error. But break-even against near-closing lines means the
+model now agrees with the market rather than beating it — and the train
+split was itself negative (no config with ≥100 train bets was profitable).
+**Do not bet this model.** The trajectory (−3.7% → 0.0%) says model quality
+improved; it does not say money exists here.
+
 ## Standing conclusions
 
 1. **Do not bet this model.** Neither version survives out-of-sample against
